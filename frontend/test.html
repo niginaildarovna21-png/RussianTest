@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Тест — Тесты по русскому языку</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="main-page">
+
+    <header class="app-header">
+        <div class="app-logo">📚 Тесты</div>
+        <div class="app-user">
+            <a href="main.html" class="nav-link">Главная</a>
+            <a href="profile.html" class="nav-link">Профиль</a>
+            <a href="settings.html" class="nav-link">Настройки</a>
+            <button class="logout-btn" onclick="logout()">Выйти</button>
+            <span class="user-name-display" id="userName">Гость</span>
+        </div>
+    </header>
+
+    <main id="selectScreen" class="app-content">
+        <div style="text-align: left; margin-bottom: 20px;">
+            <a href="main.html" class="back-link">← Назад</a>
+        </div>
+
+        <h1 class="main-title">Выберите тест</h1>
+
+        <p class="main-subtitle">Настройте параметры и начните</p>
+
+        <select id="classSelect" style="display: none;"></select>
+
+        <div class="select-grid">
+            <div class="select-box">
+                <label>РАЗДЕЛ</label>
+                <select id="sectionSelect" disabled>
+                    <option value="">Загрузка...</option>
+                </select>
+            </div>
+
+            <div class="select-box" id="subsectionBox" style="display: none;">
+                <label>ПОДРАЗДЕЛ</label>
+                <select id="subsectionSelect">
+                    <option value="">Выберите подраздел</option>
+                </select>
+            </div>
+        </div>
+
+        <button id="startTestBtn" class="main-btn primary" disabled>
+            Начать тест
+        </button>
+    </main>
+
+    <main id="testScreen" class="app-content" style="display: none;">
+        <div class="test-header">
+            <div class="test-header-left">
+                <span id="testInfo">Класс / Раздел</span>
+            </div>
+            <div class="test-header-right">
+                <span class="timer-label">Прошло времени:</span>
+                <span id="timer">00:00</span>
+                <button id="pauseBtn" class="header-action-btn">Остановить</button>
+                <button id="resumeBtn" class="header-action-btn" style="display: none;">Продолжить</button>
+            </div>
+        </div>
+
+        <div id="questionsContainer" class="questions-area"></div>
+
+        <div id="pauseOverlay" class="pause-overlay" style="display: none;">
+            <h2>Тест на паузе</h2>
+            <p>Нажмите «Продолжить», чтобы вернуться к вопросам</p>
+        </div>
+
+        <div class="test-actions">
+            <button id="checkBtn" class="main-btn primary">Проверить</button>
+            <button id="cancelBtn" class="main-btn secondary">Отменить</button>
+        </div>
+    </main>
+
+    <main id="resultScreen" class="app-content" style="display: none;">
+        <div class="result-big-card">
+            <div class="result-big-grade" id="resultBigGrade">5</div>
+            <div class="result-big-text" id="resultBigText">Отлично</div>
+            <div class="result-big-percent" id="resultBigPercent">90%</div>
+
+            <div class="result-details">
+                <div class="result-detail-item">
+                    <span class="detail-label">Правильных ответов</span>
+                    <span class="detail-value" id="resultCorrectCount">9 из 10</span>
+                </div>
+                <div class="result-detail-item">
+                    <span class="detail-label">Время</span>
+                    <span class="detail-value" id="resultTime">01:30</span>
+                </div>
+            </div>
+
+            <div class="result-big-actions">
+                <a href="results.html" class="main-btn primary">Мои результаты</a>
+                <a href="main.html" class="main-btn secondary">На главную</a>
+            </div>
+        </div>
+    </main>
+
+    <div class="scroll-side">
+        <div class="scroll-side-zone zone-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+            <div class="scroll-side-label">Наверх</div>
+        </div>
+        <div class="scroll-side-zone zone-bottom" onclick="window.scrollTo({top: document.body.scrollHeight, behavior: 'smooth'})">
+            <div class="scroll-side-label">Вниз</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

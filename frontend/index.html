@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тесты по русскому языку</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-avatar"></div>
+            <h2 class="login-title">Авторизация</h2>
+
+            <form id="loginForm" class="login-form">
+                <div class="input-group">
+                    <span class="input-icon">👤</span>
+                    <input type="text" id="loginName" placeholder="ПОЧТА" required>
+                </div>
+
+                <div class="input-group">
+                    <span class="input-icon">🔒</span>
+                    <input type="password" id="loginPassword" placeholder="ПАРОЛЬ" required>
+                </div>
+
+                <button type="submit" class="login-btn">ВОЙТИ</button>
+            </form>
+
+            <div class="login-links">
+                <label class="remember-me">
+                    <input type="checkbox"> Запомнить меня
+                </label>
+                <a href="#" class="forgot-link">Забыли пароль?</a>
+            </div>
+        </div>
+
+        <p class="register-link">
+            Нет аккаунта? <a href="register.html">Зарегистрироваться сейчас</a>
+        </p>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

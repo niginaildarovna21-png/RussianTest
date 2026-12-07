@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Главная — Тесты по русскому языку</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="main-page">
+
+    <header class="app-header">
+        <div class="app-logo"> ТЕСТЫ</div>
+        <div class="app-user">
+            <a href="main.html" class="nav-link">Главная</a>
+            <a href="profile.html" class="nav-link">Профиль</a>
+            <a href="settings.html" class="nav-link">Настройки</a>
+            <button class="logout-btn" onclick="logout()">Выйти</button>
+            <span class="user-name-display" id="userName">Гость</span>
+        </div>
+    </header>
+
+    <main class="app-content">
+        <h1 class="main-title" id="welcomeTitle">Здравствуйте!</h1>
+        <p class="main-subtitle">Проверьте свои знания по русскому языку</p>
+
+        <div class="rules-card">
+            <h2 class="rules-title">Правила выполнения теста</h2>
+
+            <div class="rule-item">
+                <span class="rule-number">1</span>
+                <div class="rule-text">
+                    В каждом тесте <strong>10 вопросов</strong>. У каждого вопроса только <strong>один</strong> правильный ответ.
+                </div>
+            </div>
+
+            <div class="rule-item">
+                <span class="rule-number">2</span>
+                <div class="rule-text">
+                    Оценка ставится по проценту правильных ответов:
+                    <ul class="rules-list">
+                        <li><strong>80% и больше</strong> — оценка «5» (Отлично)</li>
+                        <li><strong>60–79%</strong> — оценка «4» (Хорошо)</li>
+                        <li><strong>40–59%</strong> — оценка «3» (Удовлетворительно)</li>
+                        <li><strong>меньше 40%</strong> — оценка «2» (Неудовлетворительно)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="rule-item">
+                <span class="rule-number">3</span>
+                <div class="rule-text">
+                    Во время теста идёт <strong>таймер</strong>. Если нужно передохнуть — нажмите кнопку <strong>«Остановить»</strong> в шапке теста. Таймер остановится, а вопросы скроются.
+                </div>
+            </div>
+
+            <div class="rule-item">
+                <span class="rule-number">4</span>
+                <div class="rule-text">
+                    Отвечать нужно <strong>на все вопросы</strong>. Если какой-то пропущен — при проверке появится предупреждение.
+                </div>
+            </div>
+
+            <div class="rule-item">
+                <span class="rule-number">5</span>
+                <div class="rule-text">
+                    После проверки можно посмотреть свои <strong>ошибки и правильные ответы</strong> на странице «Мои результаты».
+                </div>
+            </div>
+        </div>
+
+        <div class="main-actions" style="text-align: center; margin: 40px 0;">
+            <a href="test.html" class="main-btn primary" style="display: inline-block; text-decoration: none; padding: 22px 60px; font-size: 22px;">
+                Начать тест
+            </a>
+        </div>
+    </main>
+
+    <div class="scroll-side">
+        <div class="scroll-side-zone zone-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+            <div class="scroll-side-label">Наверх</div>
+        </div>
+        <div class="scroll-side-zone zone-bottom" onclick="window.scrollTo({top: document.body.scrollHeight, behavior: 'smooth'})">
+            <div class="scroll-side-label">Вниз</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

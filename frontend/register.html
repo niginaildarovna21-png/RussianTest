@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Регистрация — Тесты по русскому языку</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-avatar"></div>
+            <h2 class="login-title">Регистрация</h2>
+
+            <form id="registerForm" class="login-form">
+                <div class="input-group">
+                    <span class="input-icon">👤</span>
+                    <input type="text" id="registerName" placeholder="ИМЯ" required>
+                </div>
+
+                <div class="input-group">
+                    <span class="input-icon">✉️</span>
+                    <input type="email" id="registerEmail" placeholder="ПОЧТА" required>
+                </div>
+
+                <div class="input-group">
+                    <span class="input-icon">🔒</span>
+                    <input type="password" id="registerPassword" placeholder="ПАРОЛЬ" required>
+                </div>
+
+                <div class="input-group">
+                    <span class="input-icon">🎓</span>
+                    <select id="registerClass" required>
+                        <option value="">-- ВЫБЕРИТЕ КЛАСС --</option>
+                        <option value="5 класс">5 класс</option>
+                        <option value="6 класс">6 класс</option>
+                        <option value="7 класс">7 класс</option>
+                        <option value="8 класс">8 класс</option>
+                        <option value="9 класс">9 класс</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="login-btn">ЗАРЕГИСТРИРОВАТЬСЯ</button>
+            </form>
+
+            <div class="login-links">
+                <label class="remember-me">
+                    <input type="checkbox"> Запомнить меня
+                </label>
+            </div>
+        </div>
+
+        <p class="register-link">
+            Уже есть аккаунт? <a href="index.html">Войти</a>
+        </p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

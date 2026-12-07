@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Учительская панель — Тесты по русскому языку</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="main-page">
+
+    <header class="app-header">
+        <div class="app-logo">ТЕСТЫ</div>
+        <div class="app-user">
+            <a href="main.html" class="nav-link">Главная</a>
+            <a href="profile.html" class="nav-link">Профиль</a>
+            <a href="settings.html" class="nav-link">Настройки</a>
+            <button class="logout-btn" onclick="logout()">Выйти</button>
+            <span class="user-name-display" id="userName">Гость</span>
+        </div>
+    </header>
+
+    <main class="app-content">
+        <div style="text-align: left; margin-bottom: 20px;">
+            <a href="profile.html" class="back-link">← Назад</a>
+        </div>
+
+        <h1 class="main-title">Учительская панель</h1>
+        <p class="main-subtitle">Результаты всех учеников</p>
+
+        <div class="admin-summary">
+            <div class="stat-box">
+                <div class="stat-value" id="adminTotalUsers">0</div>
+                <div class="stat-label">Учеников</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="adminTotalResults">0</div>
+                <div class="stat-label">Пройдено тестов</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="adminAvgPercent">0%</div>
+                <div class="stat-label">Средний результат</div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin: 20px 0;">
+            <button class="main-btn secondary" onclick="downloadExcel()" style="font-size: 15px;">
+                Скачать таблицу (Excel)
+            </button>
+        </div>
+
+        <div style="text-align: center; margin: 20px 0;">
+            <label style="font-weight: 600; margin-right: 10px; color: var(--text-color);">Класс:</label>
+            <select id="adminClassFilter" onchange="filterByClass()" style="padding: 10px 20px; border-radius: 10px; border: 2px solid var(--input-border); background: var(--input-bg); color: var(--text-color); font-family: inherit; font-size: 15px; cursor: pointer;">
+                <option value="all">Все классы</option>
+                <option value="5 класс">5 класс</option>
+                <option value="6 класс">6 класс</option>
+                <option value="7 класс">7 класс</option>
+                <option value="8 класс">8 класс</option>
+                <option value="9 класс">9 класс</option>
+            </select>
+        </div>
+
+        <div id="adminContainer" class="admin-container"></div>
+    </main>
+
+    <div class="scroll-side">
+        <div class="scroll-side-zone zone-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+            <div class="scroll-side-label">Наверх</div>
+        </div>
+        <div class="scroll-side-zone zone-bottom" onclick="window.scrollTo({top: document.body.scrollHeight, behavior: 'smooth'})">
+            <div class="scroll-side-label">Вниз</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

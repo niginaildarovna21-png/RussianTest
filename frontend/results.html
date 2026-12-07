@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Мои результаты — Тесты по русскому языку</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="main-page">
+
+    <header class="app-header">
+        <div class="app-logo">ТЕСТЫ</div>
+        <div class="app-user">
+            <a href="main.html" class="nav-link">Главная</a>
+            <a href="profile.html" class="nav-link">Профиль</a>
+            <a href="settings.html" class="nav-link">Настройки</a>
+            <button class="logout-btn" onclick="logout()">Выйти</button>
+            <span class="user-name-display" id="userName">Гость</span>
+        </div>
+    </header>
+
+    <main class="app-content">
+        <div style="text-align: left; margin-bottom: 20px;">
+            <a href="profile.html" class="back-link">← Назад</a>
+        </div>
+
+        <h1 class="main-title">Мои результаты</h1>
+        <p class="main-subtitle">История ваших тестов</p>
+
+        <div id="resultsContainer" class="results-container"></div>
+    </main>
+
+    <div class="scroll-side">
+        <div class="scroll-side-zone zone-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+            <div class="scroll-side-label">Наверх</div>
+        </div>
+        <div class="scroll-side-zone zone-bottom" onclick="window.scrollTo({top: document.body.scrollHeight, behavior: 'smooth'})">
+            <div class="scroll-side-label">Вниз</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

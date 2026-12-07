@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Профиль — Тесты по русскому языку</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="main-page">
+
+    <header class="app-header">
+        <div class="app-logo">ТЕСТЫ</div>
+        <div class="app-user">
+            <a href="main.html" class="nav-link">Главная</a>
+            <a href="profile.html" class="nav-link">Профиль</a>
+            <a href="settings.html" class="nav-link">Настройки</a>
+            <button class="logout-btn" onclick="logout()">Выйти</button>
+            <span class="user-name-display" id="userName">Гость</span>
+        </div>
+    </header>
+
+    <main class="app-content">
+        <div style="text-align: left; margin-bottom: 20px;">
+            <a href="main.html" class="back-link">← На главную</a>
+        </div>
+
+        <div class="profile-card">
+            <div class="profile-avatar">👤</div>
+            <h1 class="profile-name" id="profileName">Имя пользователя</h1>
+            <p class="profile-email" id="profileEmail">email@example.com</p>
+
+            <div class="profile-buttons-row">
+                <button class="change-name-btn" onclick="openChangeNameModal()">Изменить имя</button>
+                <button class="change-name-btn" onclick="openChangePasswordModal()">Изменить пароль</button>
+            </div>
+
+            <div class="profile-stats">
+                <a href="results.html" class="stat-box stat-box-link">
+                    <div class="stat-value" id="statTotal">0</div>
+                    <div class="stat-label">Тестов пройдено</div>
+                </a>
+                <div class="stat-box">
+                    <div class="stat-value" id="statAvgPercent">0%</div>
+                    <div class="stat-label">Средний процент</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="statAvgGrade">—</div>
+                    <div class="stat-label">Средняя оценка</div>
+                </div>
+            </div>
+
+            <div class="profile-actions">
+                <a href="admin.html" class="main-btn secondary" id="adminPanelBtn" style="display: none;">Учительская панель</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- МОДАЛЬНОЕ ОКНО ИЗМЕНЕНИЯ ИМЕНИ -->
+    <div id="changeNameModal" class="modal-overlay" style="display: none;">
+        <div class="modal-box">
+            <h2 class="modal-title">Изменить имя</h2>
+            <p class="modal-subtitle">Введите новое имя</p>
+
+            <input type="text" id="newNameInput" class="modal-input" placeholder="Новое имя" maxlength="100">
+            <p id="changeNameError" class="modal-error" style="display: none;"></p>
+
+            <div class="modal-actions">
+                <button class="main-btn primary" onclick="saveNewName()">Сохранить</button>
+                <button class="main-btn secondary" onclick="closeChangeNameModal()">Отмена</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО ИЗМЕНЕНИЯ ПАРОЛЯ -->
+    <div id="changePasswordModal" class="modal-overlay" style="display: none;">
+        <div class="modal-box">
+            <h2 class="modal-title">Изменить пароль</h2>
+            <p class="modal-subtitle">Введите текущий и новый пароль</p>
+
+            <input type="password" id="currentPasswordInput" class="modal-input" placeholder="Текущий пароль">
+            <input type="password" id="newPasswordInput" class="modal-input" placeholder="Новый пароль (минимум 4 символа)">
+            <input type="password" id="confirmPasswordInput" class="modal-input" placeholder="Повторите новый пароль">
+            <p id="changePasswordError" class="modal-error" style="display: none;"></p>
+
+            <div class="modal-actions">
+                <button class="main-btn primary" onclick="saveNewPassword()">Сохранить</button>
+                <button class="main-btn secondary" onclick="closeChangePasswordModal()">Отмена</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="scroll-side">
+        <div class="scroll-side-zone zone-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+            <div class="scroll-side-label">Наверх</div>
+        </div>
+        <div class="scroll-side-zone zone-bottom" onclick="window.scrollTo({top: document.body.scrollHeight, behavior: 'smooth'})">
+            <div class="scroll-side-label">Вниз</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
